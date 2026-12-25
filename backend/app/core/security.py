@@ -13,6 +13,11 @@ pwd_context = CryptContext(
 
 # JWT configuration
 SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError(
+        "SECRET_KEY is not configured. Set it in the project root .env "
+        "file or provide it in the process environment."
+    )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 

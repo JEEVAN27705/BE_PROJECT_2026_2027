@@ -6,6 +6,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL is not configured. Set it in the project root .env "
+        "file or provide it in the process environment."
+    )
 
 engine = create_engine(
     DATABASE_URL,

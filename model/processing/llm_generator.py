@@ -117,7 +117,27 @@ IMPORTANT RULES:
    that cannot be established from the retrieved code.
 9. The source code in the retrieved evidence is the original
    repository code. Do not change it.
+10. When the user asks for all occurrences, every reference,
+    or where a function is called, inspect ALL retrieved code chunks.
 
+11. Search the complete retrieved evidence for every occurrence
+    of the requested identifier.
+
+12. Do not stop after finding the first or second occurrence.
+
+13. Include references inside:
+    - Function calls
+    - useEffect hooks
+    - JSX event handlers
+    - Component props
+    - Callback functions
+    - Variable assignments
+
+14. Count the function definition separately from function calls.
+    Do not include the definition as a call.
+
+15. Report every matching occurrence found in the retrieved evidence.
+    Never claim that the list is exhaustive if the evidence is incomplete.
 ANSWER FORMATTING:
 
 For questions that can be answered, use this structure:

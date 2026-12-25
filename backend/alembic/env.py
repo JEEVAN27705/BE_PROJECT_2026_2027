@@ -16,6 +16,11 @@ config = context.config
 load_dotenv()
 
 database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    raise RuntimeError(
+        "DATABASE_URL is not configured. Set it in the project root .env "
+        "file or provide it in the process environment."
+    )
 config.set_main_option("sqlalchemy.url", database_url)
 
 if config.config_file_name is not None:
